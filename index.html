@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McLellan Freight Ltd | South Otago's Trusted Freight Specialists</title>
+  <meta name="description" content="McLellan Freight Ltd – Balclutha's family-owned freight specialists since 1989. Serving South Otago with bulk cartage, refrigeration, container transport, wool cartage, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f1e2e;
+      --primary-mid: #162840;
+      --primary-light: #1e3a57;
+      --accent: #e8810a;
+      --accent-light: #f59c2a;
+      --off-white: #f6f5f2;
+      --text-main: #1a1a1a;
+      --text-muted: #5a6570;
+      --text-light: #8a9ba8;
+      --white: #ffffff;
+      --card-border: rgba(232,129,10,0.15);
+      --shadow-soft: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-medium: 0 8px 40px rgba(0,0,0,0.14);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--off-white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Syne', sans-serif;
+      line-height: 1.15;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 0;
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(15, 30, 46, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem 0.85rem 1.1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-light); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 0.55rem 1.3rem !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light) !important;
+      transform: translateY(-1px);
+      color: var(--white) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1800&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,18,28,0.82) 0%, rgba(15,30,46,0.65) 60%, rgba(10,18,28,0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 2rem;
+      margin-left: 8%;
+      padding-top: 5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(232,129,10,0.18);
+      border: 1px solid rgba(232,129,10,0.4);
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 20px rgba(232,129,10,0.4);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,129,10,0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(232,129,10,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      right: 8%;
+      display: flex;
+      gap: 2.5rem;
+      z-index: 2;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll svg {
+      width: 20px;
+      height: 20px;
+      stroke: rgba(255,255,255,0.5);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { position: relative; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ─── ABOUT / INTRO STRIP ─── */
+    .intro {
+      background: var(--primary);
+      padding: 5rem 2rem;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+      padding-bottom: 7rem;
+    }
+
+    .intro-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .intro-text .section-label { color: var(--accent-light); }
+
+    .intro-text h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--white);
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    .intro-text h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .intro-text p {
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+
+    .intro-text p:last-of-type { margin-bottom: 1.8rem; }
+
+    .intro-img {
+      position: relative;
+    }
+
+    .intro-img img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+
+    .intro-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--accent);
+      color: white;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .intro-img-badge strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .intro-img-badge span {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    /* ─── SERVICES ─── */
+    .services {
+      padding: 8rem 2rem 6rem;
+      background: var(--off-white);
+    }
+
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .services-header p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      padding-top: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-medium);
+      border-color: var(--accent);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(232,129,10,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      transition: background 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(232,129,10,0.2);
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── IMAGE SECTION ─── */
+    .gallery {
+      padding: 5rem 2rem 6rem;
+      background: var(--primary);
+      clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+      padding-top: 7rem;
+      padding-bottom: 8rem;
+    }
+
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .gallery-header .section-label { color: var(--accent-light); justify-content: center; }
+    .gallery-header .section-label::before { display: none; }
+
+    .gallery-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,18,28,0.5) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    /* ─── WHY US ─── */
+    .why {
+      padding: 7rem 2rem 6rem;
+      background: var(--off-white);
+    }
+
+    .why-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-img {
+      position: relative;
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+
+    .why-img-accent {
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 120px;
+      height: 120px;
+      background: var(--accent);
+      border-radius: var(--radius);
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    .why-content h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .why-content > p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.97rem;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .why-check {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      background: rgba(232,129,10,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .why-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .why-list strong {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.15rem;
+      font-size: 0.95rem;
+    }
+
+    .why-list span {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── REVIEWS ─── */
+    .reviews {
+      padding: 6rem 2rem;
+      background: var(--primary-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews::before {
+      content: '"';
+      position: absolute;
+      top: -2rem;
+      left: 4%;
+      font-family: 'Syne', sans-serif;
+      font-size: 20rem;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .reviews-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .reviews-header .section-label { color: var(--accent-light); }
+
+    .reviews-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .google-rating {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .rating-score {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .stars svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+    }
+
+    .rating-count {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .review-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: white;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .reviewer-info strong {
+      display: block;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .reviewer-info span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 0.8rem;
+    }
+
+    .review-stars svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+
+    .google-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .google-badge svg { width: 16px; height: 16px; }
+
+    .google-badge span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      padding: 7rem 2rem 6rem;
+      background: var(--off-white);
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info > p {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-size: 0.97rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-detail-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: rgba(232,129,10,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-detail-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .contact-detail-text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-detail-text span, .contact-detail-text a {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .contact-detail-text a:hover { color: var(--accent); }
+
+    .contact-form-wrap {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid #e2e4e8;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: var(--off-white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,129,10,0.12);
+      background: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--primary);
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      margin-top: 1rem;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent-light); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--accent); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: white;
+      padding: 0.5rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .intro-inner { gap: 3rem; }
+      .why-inner { gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-content { margin-left: 0; padding: 0 1.2rem; padding-top: 5rem; }
+      .hero-stats { display: none; }
+      .hero-scroll { display: none; }
+
+      .intro-inner { grid-template-columns: 1fr; }
+      .intro-img { display: none; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .services-header { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-column: 1 / -1; grid-row: auto; }
+
+      .why-inner { grid-template-columns: 1fr; }
+      .why-img { display: none; }
+
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-header { flex-direction: column; align-items: flex-start; }
+      .google-rating { align-items: flex-start; }
+
+      .contact-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">McLellan Freight</span>
+          <span class="nav-logo-sub">South Otago</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About Us</a>
+    <a href="#reviews" class="mobile-link">Reviews</a>
+    <a href="#contact" class="mobile-link">Get a Quote</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        Family-owned since 1989 · Balclutha, South Otago
+      </div>
+      <h1 class="fade-up stagger-1">McLellan<br /><span>Freight</span> Ltd</h1>
+      <p class="hero-sub fade-up stagger-2">South Otago's most trusted freight specialists — moving everything from wool bales to refrigerated goods across the South Island with care and reliability.</p>
+      <div class="hero-actions fade-up stagger-3">
+        <a href="#contact" class="btn-primary">
+          Get a Quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">35+</div>
+        <div class="hero-stat-label">Years Operating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Family Owned</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">S.O.</div>
+        <div class="hero-stat-label">South Otago Based</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ABOUT / INTRO -->
+  <section class="intro" id="about">
+    <div class="intro-inner">
+      <div class="intro-text fade-up">
+        <div class="section-label">About Us</div>
+        <h2>A South Otago institution — built on <em>trust and hard work</em></h2>
+        <p>McLellan Freight Ltd started in Balclutha in 1989 with three trucks and four people who cared about doing the job right. More than three decades on, that same family-owned spirit drives everything we do.</p>
+        <p>We know the roads, the farms, the businesses, and the people of South Otago. Whether it's a regular bulk cartage run or an urgent refrigerated delivery, our team treats every load with the same commitment it deserves.</p>
+        <p>We're proud to be locals — and proud to keep South Otago moving.</p>
+        <a href="#contact" class="btn-primary">Talk to Our Team</a>
+      </div>
+      <div class="intro-img fade-up stagger-2">
+        <img
+          src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=900&q=80"
+          alt="McLellan Freight truck on South Otago roads"
+        />
+        <div class="intro-img-badge">
+          <strong>1989</strong>
+          <span>Established in Balclutha</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-header">
+        <div>
+          <div class="section-label fade-up">What We Do</div>
+          <h2 class="fade-up stagger-1">Freight solutions built for South Otago</h2>
+        </div>
+        <p class="fade-up stagger-2">From wool to refrigerated goods, bulk loads to container cartage — if it needs moving across South Otago and beyond, we've got it covered.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card fade-up stagger-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Freight Forwarding</h3>
+          <p>Full freight forwarding services across South Otago and the wider South Island — coordinated, reliable, and on time.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Bulk Cartage</h3>
+          <p>Heavy bulk loads handled with experienced operators and the right equipment for South Otago's demanding terrain and distances.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          </div>
+          <h3>Refrigeration Cartage</h3>
+          <p>Temperature-sensitive freight handled with care — keeping your perishable product in perfect condition from pickup to delivery.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 2 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3>Container Cartage</h3>
+          <p>Efficient container cartage with the experience to handle large volumes and the connections to get freight where it needs to go.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Warehousing</h3>
+          <p>Secure warehousing solutions in Balclutha — flexible storage for overflow stock, seasonal goods, and managed freight flows.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Over-Dimension &amp; Towing</h3>
+          <p>Grade certified piloting for over-dimension loads, plus towing and salvage services when things don't go to plan on the road.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Wool Cartage</h3>
+          <p>Experienced wool cartage services for South Otago's farming sector — careful handling of bales from farm gate to processor.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <h3>Foodstuffs Cartage</h3>
+          <p>Reliable, hygienic cartage of foodstuffs — meeting compliance requirements and ensuring product integrity throughout transit.</p>
+        </div>
+
+        <div class="service-card fade-up stagger-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Fully Insured &amp; Compliant</h3>
+          <p>Operating with all relevant transport compliance certifications — giving you complete confidence in every load we carry.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="gallery-inner">
+      <div class="gallery-header">
+        <div class="section-label">In the Field</div>
+        <h2 class="fade-up">Freight done properly — every run</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1000&q=80"
+            alt="McLellan Freight truck on highway"
+          />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-1">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80"
+            alt="Freight logistics and loading"
+          />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-2">
+          <img
+            src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=700&q=80"
+            alt="Warehouse storage and freight management"
+          />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-3">
+          <img
+            src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=700&q=80"
+            alt="Container freight transport South Otago"
+          />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-4">
+          <img
+            src="https://images.unsplash.com/photo-1625653578993-dbf0ece8cb44?w=700&q=80"
+            alt="Rural freight delivery South Otago farmland"
+          />
+          <div class="gallery-item-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <div class="why-inner">
+      <div class="why-img fade-up">
+        <div class="why-img-accent"></div>
+        <img
+          src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=900&q=80"
+          alt="Experienced freight driver South Otago"
+        />
+      </div>
+      <div class="why-content">
+        <div class="section-label fade-up">Why McLellan</div>
+        <h2 class="fade-up stagger-1">Over 35 years of getting the job done right</h2>
+        <p class="fade-up stagger-2">When you call McLellan Freight, you're talking to locals who know the roads, the seasons, and the pressures that South Otago businesses face. We don't pass your freight through a call centre — we handle it personally.</p>
+        <ul class="why-list">
+          <li class="fade-up stagger-2">
+            <div class="why-check">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Family-owned and operated</strong>
+              <span>Every decision is made by people who take real pride in the work — not shareholders chasing quarterly targets.</span>
+            </div>
+          </li>
+          <li class="fade-up stagger-3">
+            <div class="why-check">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Deep local knowledge</strong>
+              <span>We've been operating in South Otago since 1989 — we know the roads, the routes, and the best way to get freight there efficiently.</span>
+            </div>
+          </li>
+          <li class="fade-up stagger-4">
+            <div class="why-check">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Wide range of services</strong>
+              <span>From wool cartage and refrigeration to over-dimension loads and container cartage — we handle the full spectrum of freight needs.</span>
+            </div>
+          </li>
+          <li class="fade-up stagger-5">
+            <div class="why-check">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Community committed</strong>
+              <span>Proud supporters of local events and initiatives including Special Rigs for Special Kids — because South Otago is more than just a market to us.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header">
+        <div>
+          <div class="section-label">Google Reviews</div>
+          <h2 class="fade-up">What our clients say</h2>
+        </div>
+        <div class="google-rating fade-up">
+          <div class="rating-score">5.0</div>
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="rating-count">Based on Google Reviews</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card fade-up stagger-1">
+          <div class="review-top">
+            <div class="reviewer-avatar">BM</div>
+            <div class="reviewer-info">
+              <strong>Brian M.</strong>
+              <span>Local Farmer, South Otago</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">"McLellan Freight have been carting our wool for years. Always reliable, drivers know what they're doing, and they treat the product with care. Wouldn't use anyone else."</p>
+          <div class="google-badge">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Posted on Google</span>
+          </div>
+        </div>
+
+        <div class="review-card fade-up stagger-2">
+          <div class="review-top">
+            <div class="reviewer-avatar" style="background:#1e6b3a;">LT</div>
+            <div class="reviewer-info">
+              <strong>Lisa T.</strong>
+              <span>Food Manufacturer, Clutha District</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">"We rely on McLellan for refrigerated transport and they've never let us down. Temperature integrity every time, great communication, and a team that actually cares about the product."</p>
+          <div class="google-badge">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Posted on Google</span>
+          </div>
+        </div>
+
+        <div class="review-card fade-up stagger-3">
+          <div class="review-top">
+            <div class="reviewer-avatar" style="background:#2a4a8a;">DW</div>
+            <div class="reviewer-info">
+              <strong>Dave W.</strong>
+              <span>Construction, Balclutha</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">"Needed an over-dimension load moved on short notice. McLellan sorted it — correct piloting, all the right tickets, no dramas. Professional outfit, good people to deal with."</p>
+          <div class="google-badge">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Posted on Google</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-label fade-up">Get in Touch</div>
+        <h2 class="fade-up stagger-1">Ready to move freight? Let's talk.</h2>
+        <p class="fade-up stagger-2">Whether you've got a regular run, a one-off load, or something that needs a bit more thought — our team is easy to get hold of and happy to help. No call centres, no runaround.</p>
+        <div class="contact-details">
+          <div class="contact-detail fade-up stagger-2">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 5.95 5.95l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Phone</strong>
+              <a href="tel:034180666">03 418 0666</a>
+            </div>
+          </div>
+          <div class="contact-detail fade-up stagger-3">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:office@mclellanfreight.co.nz">office@mclellanfreight.co.nz</a>
+            </div>
+          </div>
+          <div class="contact-detail fade-up stagger-4">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Address</strong>
+              <span>3 Barr Street, Balclutha 9230, South Otago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap fade-up stagger-2">
+        <h3>Send an Enquiry</h3>
+        <form action="https://api.staticforms.xyz/submit" method="post">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+          <input type="hidden" name="subject" value="New Enquiry – McLellan Freight Ltd Website" />
+          <input type="hidden" name="replyTo" value="@" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="firstName" placeholder="First name" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="lastName" placeholder="Last name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="Your phone number" />
+          </div>
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" name="business" placeholder="Your business (if applicable)" />
+          </div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Freight Forwarding">Freight Forwarding</option>
+              <option value="Bulk Cartage">Bulk Cartage</option>
+              <option value="Refrigeration Cartage">Refrigeration Cartage</option>
+              <option value="Container Cartage">Container Cartage</option>
+              <option value="Wool Cartage">Wool Cartage</option>
+              <option value="Foodstuffs Cartage">Foodstuffs Cartage</option>
+              <option value="Warehousing">Warehousing</option>
+              <option value="Over-Dimension Load">Over-Dimension Load</option>
+              <option value="Towing & Salvage">Towing &amp; Salvage</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="Tell us about your freight requirements — pickup location, destination, load type, timing..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="text-decoration:none;">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </div>
+            <div class="nav-logo-text">
+              <span class="nav-logo-name">McLellan Freight Ltd</span>
+              <span class="nav-logo-sub">Balclutha, South Otago</span>
+            </div>
+          </a>
+          <p>Family-owned and operated freight specialists serving South Otago and beyond since 1989. Reliable, experienced, and locally grounded.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Freight Forwarding</a></li>
+            <li><a href="#services">Bulk Cartage</a></li>
+            <li><a href="#services">Refrigeration Cartage</a></li>
+            <li><a href="#services">Container Cartage</a></li>
+            <li><a href="#services">Wool Cartage</a></li>
+            <li><a href="#services">Warehousing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:034180666">03 418 0666</a></li>
+            <li><a href="mailto:office@mclellanfreight.co.nz">office@mclellanfreight.co.nz</a></li>
+            <li><a href="#contact">3 Barr Street, Balclutha</a></li>
+            <li><a href="#contact">Get a Quote</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 McLellan Freight Ltd. All rights reserved. 3 Barr Street, Balclutha 9230.</p>
+        <p>Built by <a href="https://scaleds.co.nz">Scaled Solutions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hero bg parallax load
+    const heroBg = document.getElementById('heroBg');
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
